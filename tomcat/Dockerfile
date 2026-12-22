@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-FROM tomcat:9.0-jdk21-temurin@sha256:c8baa1ecc82859c42fa0a33b5c8499ebe3c6bbba624fefe615fec7ed827e0e90 AS builder
+FROM tomcat:11.0-jdk21-temurin@sha256:7f8a0c39c6f4d3c9105b186ca8e80866c8d83db58353d67c135c7bcfca35148d AS builder
 RUN apt-get update && apt-get install -y --no-install-recommends curl unzip ant ant-optional python3 && rm -rf /var/lib/apt/lists/*
 ENV SPTARGET=docker
 COPY file_install/ /usr/local/
@@ -17,7 +17,7 @@ RUN --mount=type=secret,id=iiq_build_env,required=true \
     find build/extract/WEB-INF/lib -name 'sqljdbc*.jar' -delete && \
     sed -i 's/`java -version/`env -u JAVA_TOOL_OPTIONS -u JDK_JAVA_OPTIONS java -version/' build/extract/WEB-INF/bin/iiq
 
-FROM tomcat:9.0-jdk21-temurin@sha256:c8baa1ecc82859c42fa0a33b5c8499ebe3c6bbba624fefe615fec7ed827e0e90 AS runtime-base
+FROM tomcat:11.0-jdk21-temurin@sha256:7f8a0c39c6f4d3c9105b186ca8e80866c8d83db58353d67c135c7bcfca35148d AS runtime-base
 # Remove download/edit/build utilities inherited from the upstream image, if present.
 RUN dpkg-query -W -f='${binary:Package} ${db:Status-Status}\n' | \
     awk '$2 == "installed" && $1 ~ /^(curl|wget|vim|vim-tiny|telnet|ant|ant-optional|zip|unzip)$/ {print $1}' | \
