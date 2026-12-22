@@ -74,7 +74,7 @@ jobs:
 
     # Upload the Report for CodeQL/Security Alerts
     - name: Upload SARIF file
-      uses: github/codeql-action/upload-sarif@v2
+      uses: github/codeql-action/upload-sarif@v4
       with:
         sarif_file: cx.sarif
     #  post-job task is a script referenced in .env file (cleans up the _work directory)
